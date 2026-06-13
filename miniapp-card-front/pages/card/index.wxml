@@ -1,0 +1,113 @@
+<view class="page" style="background: {{pageBackgroundColor}};">
+  <view class="header bg-gradient-card" style="{{headerStyle}} color: {{headerTextColor}};">
+    <view class="header-inner">
+      <view wx:if="{{pageState === 'guest'}}" class="state-panel" bindtap="goLogin">
+        <image class="avatar placeholder" src="https://picsum.photos/200/200" mode="aspectFill" />
+        <view class="state-info">
+          <text class="state-title" style="color: {{headerTextColor}};">{{i18n.loginNow}}</text>
+          <text class="state-desc" style="color: {{headerTextSecondaryColor}};">{{i18n.loginToViewCard}}</text>
+        </view>
+        <text class="state-arrow" style="color: {{headerTextSecondaryColor}};">›</text>
+      </view>
+
+      <view wx:elif="{{pageState === 'draft'}}" class="state-panel" bindtap="goApply">
+        <image class="avatar placeholder" src="https://picsum.photos/200/200" mode="aspectFill" />
+        <view class="state-info">
+          <text class="state-title" style="color: {{headerTextColor}};">{{i18n.applyCard}}</text>
+          <text class="state-desc" style="color: {{headerTextSecondaryColor}};">{{i18n.applyCardDesc}}</text>
+        </view>
+        <text class="state-arrow" style="color: {{headerTextSecondaryColor}};">›</text>
+      </view>
+
+      <view wx:elif="{{pageState === 'pending'}}" class="state-panel static">
+        <image class="avatar placeholder" src="https://picsum.photos/200/200" mode="aspectFill" />
+        <view class="state-info">
+          <text class="state-title" style="color: {{headerTextColor}};">{{i18n.pendingReview}}</text>
+          <text class="state-desc" style="color: {{headerTextSecondaryColor}};">{{i18n.pendingReviewDesc}}</text>
+        </view>
+      </view>
+
+      <block wx:elif="{{pageState === 'published'}}">
+        <view wx:if="{{hasPendingUpdate}}" class="pending-tip" style="color: {{headerTextSecondaryColor}};">{{i18n.pendingUpdateTip}}</view>
+        <view class="profile-column">
+          <image wx:if="{{profile.avatarUrl}}" class="avatar" src="{{profile.avatarUrl}}" mode="aspectFill" />
+          <view wx:else class="avatar avatar-placeholder"></view>
+          <text class="name tappable" style="color: {{headerTextColor}};" data-value="{{profile.name}}" bindtap="onProfileFieldTap">{{profile.name}}</text>
+          <text wx:if="{{profile.job}}" class="job tappable" style="color: {{headerTextSecondaryColor}};" data-value="{{profile.job}}" bindtap="onProfileFieldTap">{{profile.job}}</text>
+          <view wx:if="{{companyName || companyLogoUrl}}" class="company-row tappable" data-value="{{companyName}}" bindtap="onProfileFieldTap">
+            <image wx:if="{{companyLogoUrl}}" class="company-logo-inline" src="{{companyLogoUrl}}" mode="aspectFit" />
+            <text wx:if="{{companyName}}" class="company" style="color: {{headerTextSecondaryColor}};">{{companyName}}</text>
+          </view>
+        </view>
+        <view wx:if="{{contactItems.length}}" class="contact-list" style="color: {{headerTextSecondaryColor}};">
+          <view
+            wx:for="{{contactItems}}"
+            wx:key="key"
+            class="contact-item tappable"
+            data-key="{{item.key}}"
+            data-value="{{item.value}}"
+            bindtap="onContactTap"
+          >
+            <text class="icon">{{item.icon}}</text><text>{{item.value}}</text>
+          </view>
+        </view>
+        <view class="action-bar-inline">
+          <button class="action-btn-inline" style="{{actionButtonStyle}}" open-type="share" bindtap="onShareTap">{{i18n.share}}</button>
+          <button class="action-btn-inline" style="{{actionButtonStyle}}" bindtap="onSaveContact">{{i18n.saveContact}}</button>
+          <button class="action-btn-inline" style="{{actionButtonStyle}}" bindtap="onCall">{{i18n.contact}}</button>
+        </view>
+        <view wx:if="{{profile.bio}}" class="bio-section" style="border-top-color: {{headerTextSecondaryColor}};">
+          <text class="bio-text" style="color: {{headerTextSecondaryColor}};">{{profile.bio}}</text>
+        </view>
+      </block>
+
+      <view wx:else class="state-panel static">
+        <image class="avatar placeholder" src="https://picsum.photos/200/200" mode="aspectFill" />
+        <view class="state-info">
+          <text class="state-title" style="color: {{headerTextColor}};">{{i18n.loading}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="main {{contentFullBleed ? 'main-full' : ''}}" style="padding: {{contentPaddingRpx}}rpx; background: {{pageBackgroundColor}};">
+    <block wx:for="{{blocks}}" wx:key="index">
+      <view wx:if="{{item.type === 'text'}}" class="card" style="background: {{cardBackgroundColor}}; padding: {{item.paddingRpx}}rpx; margin-bottom: {{item.marginBottomRpx}}rpx; box-shadow: {{cardShadow}};">
+        <view wx:if="{{item.title || item.detailLink}}" class="card-title-row" style="{{item.labelMarginRpx > 0 ? 'margin-bottom: ' + item.labelMarginRpx + 'rpx;' : 'margin-bottom: 0;'}}">
+          <text wx:if="{{item.title}}" class="card-label" style="color: {{titleColor}};">{{item.title}}</text>
+          <text wx:else class="card-label"></text>
+          <view class="card-title-actions">
+            <text wx:if="{{item.detailLink}}" class="card-detail-link" style="color: {{titleColor}};" data-link="{{item.detailLink}}" bindtap="onDetailTap">{{i18n.viewDetail}}</text>
+          </view>
+        </view>
+        <view class="card-text-wrap {{item.contentCopyable ? 'card-text-copyable' : ''}}" data-index="{{index}}" bindtap="onContentTap">
+          <rich-text class="card-text" nodes="{{item.contentHtml}}"></rich-text>
+        </view>
+      </view>
+      <view wx:elif="{{item.type === 'image'}}" class="card" style="background: {{cardBackgroundColor}}; padding: {{item.paddingRpx}}rpx; margin-bottom: {{item.marginBottomRpx}}rpx; box-shadow: {{cardShadow}};">
+        <view wx:if="{{item.title || item.detailLink}}" class="card-title-row" style="{{item.labelMarginRpx > 0 ? 'margin-bottom: ' + item.labelMarginRpx + 'rpx;' : 'margin-bottom: 0;'}}">
+          <text wx:if="{{item.title}}" class="card-label" style="color: {{titleColor}};">{{item.title}}</text>
+          <text wx:else class="card-label"></text>
+          <text wx:if="{{item.detailLink}}" class="card-detail-link" style="color: {{titleColor}};" data-link="{{item.detailLink}}" bindtap="onDetailTap">{{i18n.viewDetail}}</text>
+        </view>
+        <image class="card-image" src="{{item.content}}" mode="widthFix" />
+      </view>
+      <view wx:elif="{{item.type === 'video'}}" class="card" style="background: {{cardBackgroundColor}}; padding: {{item.paddingRpx}}rpx; margin-bottom: {{item.marginBottomRpx}}rpx; box-shadow: {{cardShadow}};">
+        <view wx:if="{{item.title}}" class="card-label" style="color: {{titleColor}}; {{item.labelMarginRpx > 0 ? 'margin-bottom: ' + item.labelMarginRpx + 'rpx;' : 'margin-bottom: 0;'}}">{{item.title}}</view>
+        <video
+          class="card-video"
+          style="{{item.videoHeightRpx ? 'height: ' + item.videoHeightRpx + 'rpx;' : ''}}"
+          src="{{item.content}}"
+          controls
+          object-fit="fill"
+          data-index="{{index}}"
+          bindloadedmetadata="onVideoLoadedMetadata"
+        />
+      </view>
+    </block>
+  </view>
+
+  <view class="footer">{{footerText}}</view>
+</view>
+
+<canvas type="2d" id="shareCoverCanvas" class="share-cover-canvas"></canvas>

@@ -1,0 +1,39 @@
+{
+  "pages": [
+    "pages/card/index",
+    "pages/mine/index",
+    "pages/apply/index",
+    "pages/login/index",
+    "pages/webview/index",
+    "pages/share/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "企业电子名片",
+    "navigationBarBackgroundColor": "#165DFF",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#F1F5F9"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#64748b",
+    "selectedColor": "#165DFF",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/card/index",
+        "text": "首页",
+        "iconPath": "assets/tab/home.png",
+        "selectedIconPath": "assets/tab/home-active.png"
+      },
+      {
+        "pagePath": "pages/mine/index",
+        "text": "个人中心",
+        "iconPath": "assets/tab/mine.png",
+        "selectedIconPath": "assets/tab/mine-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

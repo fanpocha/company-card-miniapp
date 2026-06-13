@@ -1,0 +1,49 @@
+<view class="page" style="background: {{pageBackgroundColor}}; padding: {{contentPaddingRpx}}rpx;">
+  <view wx:if="{{status}}" class="status-bar status-{{status}}" style="{{status === 'PENDING' || status === 'PENDING_AUDIT' ? statusPendingStyle : ''}}">
+    <text>{{i18n.currentStatus}}{{statusText}}</text>
+    <text wx:if="{{rejectReason}}" class="reject-reason">（{{rejectReason}}）</text>
+  </view>
+
+  <view class="form-card" style="background: {{cardBackgroundColor}}; box-shadow: {{cardShadow}};">
+    <view class="section-title" style="{{sectionTitleStyle}}">{{i18n.basicInfo}}</view>
+    <block wx:for="{{profileFields}}" wx:key="key">
+      <view class="field">
+        <text class="label">{{item.displayLabel}}<text wx:if="{{item.required}}" class="required">*</text></text>
+        <view wx:if="{{item.type === 'image'}}" class="image-field">
+          <view class="image-preview {{item.key === 'avatar' ? 'avatar-preview' : ''}}" bindtap="onImageFieldTap" data-field="{{item.key}}">
+            <image wx:if="{{item.key === 'avatar' && profileDisplay.avatarUrl}}" class="preview-img" src="{{profileDisplay.avatarUrl}}" mode="aspectFill" />
+            <image wx:elif="{{!item.system && profileDisplay.extra[item.key]}}" class="preview-img" src="{{profileDisplay.extra[item.key]}}" mode="aspectFill" />
+            <view wx:else class="preview-placeholder">
+              <text class="icon">📷</text>
+              <text>{{item.tapUploadText || i18n.tapUpload + item.displayLabel}}</text>
+            </view>
+          </view>
+          <text class="image-hint">{{i18n.imageHint}}</text>
+        </view>
+        <textarea
+          wx:elif="{{item.type === 'textarea'}}"
+          class="textarea"
+          value="{{item.value}}"
+          bindinput="onProfileInput"
+          data-field="{{item.key}}"
+          data-system="{{item.system}}"
+          maxlength="{{item.maxLength}}"
+          placeholder="{{item.inputPlaceholder || i18n.inputPlaceholder + item.displayLabel}}"
+        />
+        <input
+          wx:else
+          value="{{item.value}}"
+          bindinput="onProfileInput"
+          data-field="{{item.key}}"
+          data-system="{{item.system}}"
+          maxlength="{{item.maxLength}}"
+          placeholder="{{item.inputPlaceholder || i18n.inputPlaceholder + item.displayLabel}}"
+        />
+      </view>
+    </block>
+  </view>
+
+  <button class="submit" style="{{submitButtonStyle}}" bindtap="submit" disabled="{{submitting}}" loading="{{submitting}}">
+    {{submitting ? i18n.submitting : (pendingReview ? i18n.resubmit : i18n.submitReview)}}
+  </button>
+</view>

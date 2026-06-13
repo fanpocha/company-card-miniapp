@@ -1,0 +1,138 @@
+.page {
+  min-height: 100vh;
+  padding-bottom: calc(32rpx + 96rpx + env(safe-area-inset-bottom));
+}
+
+.header {
+  color: #fff;
+  padding: 60rpx 40rpx 50rpx;
+}
+
+.header-inner {
+  max-width: 700rpx;
+  margin: 0 auto;
+}
+
+.state-panel {
+  display: flex;
+  align-items: center;
+  gap: 32rpx;
+  padding: 8rpx 0;
+}
+
+.state-panel.static {
+  opacity: 0.95;
+}
+
+.state-info {
+  flex: 1;
+}
+
+.state-title {
+  display: block;
+  font-size: 44rpx;
+  font-weight: bold;
+}
+
+.state-desc {
+  display: block;
+  font-size: 26rpx;
+  margin-top: 8rpx;
+}
+
+.state-arrow {
+  font-size: 48rpx;
+}
+
+.avatar {
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: 50%;
+  border: 4rpx solid rgba(255, 255, 255, 0.4);
+  flex-shrink: 0;
+}
+
+.avatar.placeholder {
+  opacity: 0.7;
+}
+
+.avatar-placeholder {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.main {
+  max-width: none;
+  width: 100%;
+}
+
+.card {
+  background: #fff;
+}
+
+.menu-card {
+  margin-bottom: 24rpx;
+  box-shadow: none;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 32rpx 40rpx;
+}
+
+.menu-left {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.menu-icon {
+  font-size: 36rpx;
+}
+
+.menu-title {
+  font-size: 30rpx;
+  color: #334155;
+  font-weight: 500;
+}
+
+.menu-right {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.badge {
+  font-size: 22rpx;
+  padding: 4rpx 16rpx;
+  border-radius: 20rpx;
+}
+
+.badge.reject {
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.1);
+}
+
+.arrow {
+  font-size: 36rpx;
+  color: #cbd5e1;
+}
+
+.tip-card {
+  padding: 24rpx 40rpx;
+}
+
+.tip-label {
+  display: block;
+  font-size: 24rpx;
+  color: #ea580c;
+  font-weight: 600;
+  margin-bottom: 8rpx;
+}
+
+.tip-text {
+  font-size: 26rpx;
+  color: #9a3412;
+  line-height: 1.6;
+}

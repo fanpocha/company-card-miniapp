@@ -1,0 +1,45 @@
+<view class="page" style="background: {{pageBackgroundColor}};">
+  <view class="header bg-gradient-card" style="{{headerStyle}} color: {{headerTextColor}};">
+    <view class="header-inner">
+      <view wx:if="{{!loggedIn}}" class="state-panel" bindtap="goLogin">
+        <image class="avatar placeholder" src="https://picsum.photos/200/200" mode="aspectFill" />
+        <view class="state-info">
+          <text class="state-title" style="color: {{headerTextColor}};">{{i18n.notLoggedIn}}</text>
+          <text class="state-desc" style="color: {{headerTextSecondaryColor}};">{{i18n.tapToLogin}}</text>
+        </view>
+        <text class="state-arrow" style="color: {{headerTextSecondaryColor}};">›</text>
+      </view>
+
+      <view wx:else class="state-panel static">
+        <image wx:if="{{profile.avatarUrl}}" class="avatar" src="{{profile.avatarUrl}}" mode="aspectFill" />
+        <view wx:else class="avatar avatar-placeholder"></view>
+        <view class="state-info">
+          <text class="state-title" style="color: {{headerTextColor}};">{{profile.name || i18n.notFilled}}</text>
+          <text class="state-desc" style="color: {{headerTextSecondaryColor}};">{{profile.job || i18n.noJob}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="main" style="padding-bottom: {{contentPaddingRpx}}rpx; background: {{pageBackgroundColor}};">
+    <view class="card menu-card" style="background: {{cardBackgroundColor}};">
+      <view class="menu-item" bindtap="goMyCard">
+        <view class="menu-left">
+          <text class="menu-icon">📇</text>
+          <text class="menu-title">{{i18n.myCard}}</text>
+        </view>
+        <view class="menu-right">
+          <text wx:if="{{status === 'DRAFT'}}" class="badge" style="{{badgeStyle}}">{{i18n.statusDraft}}</text>
+          <text wx:elif="{{status === 'PENDING' || status === 'PENDING_AUDIT'}}" class="badge" style="{{badgeStyle}}">{{i18n.statusPending}}</text>
+          <text wx:elif="{{status === 'REJECTED'}}" class="badge reject">{{i18n.statusRejected}}</text>
+          <text class="arrow">›</text>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{status === 'REJECTED' && rejectReason}}" class="card tip-card" style="background: {{cardBackgroundColor}};">
+      <text class="tip-label">{{i18n.rejectReason}}</text>
+      <text class="tip-text">{{rejectReason}}</text>
+    </view>
+  </view>
+</view>

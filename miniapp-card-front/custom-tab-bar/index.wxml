@@ -1,0 +1,36 @@
+<view class="tab-bar" style="background: {{backgroundColor}};">
+  <view
+    wx:for="{{list}}"
+    wx:key="pagePath"
+    class="tab-bar-item"
+    data-path="{{item.pagePath}}"
+    data-index="{{index}}"
+    bindtap="switchTab"
+  >
+    <view class="tab-icon-wrap">
+      <block wx:if="{{item.iconUrl}}">
+        <image
+          class="tab-icon-img {{selected === index ? 'is-hidden' : ''}}"
+          src="{{item.iconUrl}}"
+          mode="aspectFit"
+        />
+        <image
+          class="tab-icon-img tab-icon-img-active {{selected === index ? '' : 'is-hidden'}}"
+          src="{{item.iconSelectedUrl}}"
+          mode="aspectFit"
+        />
+      </block>
+      <view
+        wx:elif="{{item.icon === 'home'}}"
+        class="tab-icon tab-icon-home {{selected === index ? 'active' : ''}}"
+        style="color: {{selected === index ? selectedColor : color}};"
+      ></view>
+      <view
+        wx:elif="{{item.icon === 'user'}}"
+        class="tab-icon tab-icon-user {{selected === index ? 'active' : ''}}"
+        style="color: {{selected === index ? selectedColor : color}};"
+      ></view>
+    </view>
+    <text class="tab-text" style="color: {{selected === index ? selectedColor : color}};">{{item.text}}</text>
+  </view>
+</view>

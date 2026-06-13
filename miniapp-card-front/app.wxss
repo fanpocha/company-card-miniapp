@@ -1,0 +1,22 @@
+page {
+  background: #f1f5f9;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.bg-gradient-card {
+  background: linear-gradient(135deg, #165DFF 0%, #4080FF 100%);
+}
+
+.card-shadow {
+  box-shadow: 0 8rpx 48rpx rgba(22, 93, 255, 0.15);
+}
+
+.share-cover-canvas {
+  position: fixed;
+  left: -9999px;
+  top: 0;
+  width: 500px;
+  height: 400px;
+  pointer-events: none;
+  opacity: 0;
+}

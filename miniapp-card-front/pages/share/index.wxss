@@ -1,0 +1,32 @@
+@import "../card/index.wxss";
+
+.page { padding-bottom: calc(120rpx + env(safe-area-inset-bottom)); }
+.loading-wrap, .error-wrap { min-height: 60vh; display: flex; align-items: center; justify-content: center; }
+.loading-text, .error-text { font-size: 28rpx; color: #94a3b8; }
+.error-text { color: #ef4444; }
+.tappable { cursor: pointer; }
+.action-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  gap: 20rpx;
+  padding: 20rpx 32rpx calc(20rpx + env(safe-area-inset-bottom));
+  background: #fff;
+  border-top: 1rpx solid #e2e8f0;
+  box-shadow: 0 -4rpx 20rpx rgba(15, 23, 42, 0.06);
+  z-index: 100;
+}
+.action-btn {
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  height: 80rpx;
+  line-height: 80rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  border: none;
+  border-radius: 12rpx;
+}
+.action-btn::after { border: none; }

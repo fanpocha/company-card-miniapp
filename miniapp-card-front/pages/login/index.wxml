@@ -1,0 +1,13 @@
+<view class="page" style="background: {{pageBackgroundColor}};">
+  <view class="hero">
+    <text class="logo">📇</text>
+    <text class="title">{{i18n.loginTitle}}</text>
+    <text class="subtitle">{{i18n.loginSubtitle}}</text>
+  </view>
+
+  <button class="login-btn" style="{{loginButtonStyle}}" bindtap="onLogin" loading="{{loading}}" disabled="{{loading}}">
+    {{i18n.wechatLogin}}
+  </button>
+
+  <text class="tip">{{i18n.loginTip}}</text>
+</view>
